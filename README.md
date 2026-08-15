@@ -25,18 +25,6 @@ The experiment suite contains the following deterministic comparisons.
 
 All complex constructions, orientations, initial conditions, parameter values, time grids, and solver settings are fixed in the source code. The suite does not use a random-number generator.
 
-## Repository contents
-
-```text
-scripts/run_revision_experiments.py   Complete model, experiment definitions, solver, exports, and figures
-scripts/validate_experiment_suite.py  Structural and numerical validation checks
-results/data/                         Compressed trajectories and JSON metadata for each run
-results/summary_metrics.csv           Terminal diagnostics across all runs
-figures/                              PDF figures used in the manuscript
-```
-
-Each `results/data/*.npz` file includes trajectories and matrices. Its matching `*.json` file records the topology, parameters, solver settings, and model specification.
-
 ## Requirements
 
 The experiments require Python 3.10 or later and the packages listed in `requirements.txt`.
@@ -84,3 +72,7 @@ If you use or adapt this code, please cite the associated manuscript and this re
 ## Author
 
 Moses Boudourides
+
+## Copyright
+
+Copyright © 2026 Moses Boudourides. This software and the associated numerical materials are released under the MIT License; see `LICENSE`.
