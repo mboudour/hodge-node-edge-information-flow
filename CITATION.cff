@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or its numerical outputs, please cite it as described below."
+title: "Reproducible Numerical Experiments for Hodge-Theoretic Node–Edge Information Flow"
+type: software
+authors:
+  - family-names: Boudourides
+    given-names: Moses
+date-released: 2026-08-15
+version: 1.0.0
+abstract: "Deterministic numerical experiments for node consensus with possible residual harmonic edge flow on finite cell complexes."
+repository-code: "https://github.com/mboudour/hodge-node-edge-information-flow"
