@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Boudourides
     given-names: Moses
-date-released: 2026-08-15
-version: 1.0.0
-abstract: "Deterministic numerical experiments for node consensus with possible residual harmonic edge flow on finite cell complexes."
+date-released: 2026-10-08
+version: 1.1.0
+abstract: "Deterministic numerical experiments for node consensus with possible residual harmonic edge flow on finite cell complexes, including a controlled same-1-skeleton face-attachment comparison."
 repository-code: "https://github.com/mboudour/hodge-node-edge-information-flow"

@@ -9,11 +9,14 @@ This script implements the cochain system
 where L1 = B1.T B1 + B2 B2.T.  Set sigma=0 to omit the bounded nonlinear
 term, alpha=0 to omit linear damping, and beta=0 to omit Hodge dissipation.
 
-The implemented experiment suite covers the requested revision comparisons:
+This script implements the deterministic experiments supporting Figures 1, 3,
+and 4 of the manuscript revision:
   * zero versus nonzero harmonic initialization;
-  * unfilled versus filled cycles;
   * complexes with different first-Betti numbers; and
   * baseline, linearly damped, and nonlinear-saturation variants.
+
+The controlled same-1-skeleton filling experiment for Figure 2 is implemented
+separately in ``run_controlled_figure2.py``.
 
 The script stores complete trajectories, numerical metadata, a summary CSV,
 and publication-ready PNG/PDF figures.  All graph/complex construction,
@@ -37,7 +40,7 @@ from scipy.integrate import solve_ivp
 
 @dataclass(frozen=True)
 class CellComplex:
-    """Finite oriented 2-dimensional cell complex using triangular 2-cells."""
+    """Finite oriented 2-dimensional cell complex."""
 
     name: str
     n_nodes: int
@@ -105,19 +108,6 @@ def path_complex(n_nodes: int, name: str) -> CellComplex:
         edges=tuple((i, i + 1) for i in range(n_nodes - 1)),
     )
 
-
-def filled_disk_complex(n_boundary_nodes: int, name: str) -> CellComplex:
-    """Triangulated disk whose boundary is a cycle but whose H1 is zero."""
-    center = n_boundary_nodes
-    boundary_edges = [(i, (i + 1) % n_boundary_nodes) for i in range(n_boundary_nodes)]
-    radial_edges = [(i, center) for i in range(n_boundary_nodes)]
-    triangles = tuple((i, (i + 1) % n_boundary_nodes, center) for i in range(n_boundary_nodes))
-    return CellComplex(
-        name=name,
-        n_nodes=n_boundary_nodes + 1,
-        edges=tuple(boundary_edges + radial_edges),
-        triangles=triangles,
-    )
 
 
 def bouquet_of_cycles(number_of_cycles: int, cycle_length: int, name: str) -> CellComplex:
@@ -337,25 +327,6 @@ def plot_harmonic_initialization(cases: dict[str, tuple[dict[str, np.ndarray], d
     save_figure(figure, output_root, "fig01_harmonic_initialization")
 
 
-def plot_filled_unfilled(cases: dict[str, tuple[dict[str, np.ndarray], dict[str, object]]], output_root: Path) -> None:
-    figure, axes = plt.subplots(2, 1, figsize=(7.2, 6.0), sharex=True)
-    for name, label, color in (
-        ("unfilled_cycle", "unfilled cycle (H1 nontrivial)", "#2ca02c"),
-        ("filled_disk", "filled disk (H1 trivial)", "#9467bd"),
-    ):
-        arrays, _ = cases[name]
-        time, disagreement, edge_norm, harmonic_norm = diagnostics(arrays)
-        axes[0].plot(time, edge_norm, label=label, color=color, linewidth=2.0)
-        axes[1].plot(time, harmonic_norm, label=label, color=color, linewidth=2.0)
-    axes[0].set_ylabel("edge-flow norm")
-    axes[1].set_ylabel("harmonic-flow norm")
-    axes[1].set_xlabel("time")
-    axes[0].set_title("Filled and unfilled cycles have different harmonic capacity")
-    axes[0].legend(frameon=False)
-    for axis in axes:
-        axis.grid(alpha=0.25)
-    save_figure(figure, output_root, "fig02_filled_vs_unfilled")
-
 
 def plot_cycle_rank(cases: dict[str, tuple[dict[str, np.ndarray], dict[str, object]]], output_root: Path) -> None:
     figure, axes = plt.subplots(1, 2, figsize=(10.2, 4.4))
@@ -409,7 +380,6 @@ def make_experiments(quick: bool) -> tuple[dict[str, CellComplex], list[Experime
     n_time_points = 481 if quick else 2001
     complexes = {
         "unfilled_cycle": cycle_complex(12, "unfilled_12_cycle"),
-        "filled_disk": filled_disk_complex(12, "filled_12_disk"),
         "rank_0_path": path_complex(13, "path_rank_0"),
         "rank_1_bouquet": bouquet_of_cycles(1, 8, "bouquet_rank_1"),
         "rank_2_bouquet": bouquet_of_cycles(2, 8, "bouquet_rank_2"),
@@ -419,8 +389,6 @@ def make_experiments(quick: bool) -> tuple[dict[str, CellComplex], list[Experime
     experiments = [
         Experiment("zero_harmonic_initialization", "unfilled_cycle", harmonic_amplitude=0.0, **common),
         Experiment("nonzero_harmonic_initialization", "unfilled_cycle", harmonic_amplitude=1.5, **common),
-        Experiment("unfilled_cycle", "unfilled_cycle", harmonic_amplitude=1.5, **common),
-        Experiment("filled_disk", "filled_disk", harmonic_amplitude=0.0, **common),
         Experiment("rank_0_path", "rank_0_path", beta=3.0, harmonic_amplitude=0.0, **common),
         Experiment("rank_1_bouquet", "rank_1_bouquet", beta=3.0, harmonic_amplitude=1.0, **common),
         Experiment("rank_2_bouquet", "rank_2_bouquet", beta=3.0, harmonic_amplitude=1.0, **common),
@@ -444,7 +412,7 @@ def write_summary(output_root: Path, rows: Iterable[dict[str, float | int | str]
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     rows = list(rows)
     with summary_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -478,7 +446,6 @@ def main() -> None:
 
     write_summary(args.output_root, summary_rows)
     plot_harmonic_initialization(cases, args.output_root)
-    plot_filled_unfilled(cases, args.output_root)
     plot_cycle_rank(cases, args.output_root)
     plot_variants(cases, args.output_root)
     print(f"Results written to: {args.output_root}")

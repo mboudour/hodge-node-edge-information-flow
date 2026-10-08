@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Pre-run structural validation for the revision experiment suite.
 
-The checks verify the chain-complex identity B1 B2 = 0, the expected first
-Betti numbers of every synthetic complex, the conservation of mean opinion,
-and the expected distinction between zero and nonzero harmonic initialization
-for the baseline system.  They are not substitutes for the manuscript proofs;
-they are reproducibility safeguards for the numerical implementation.
+The checks verify the expected first Betti numbers of the Figure 1, 3, and 4
+synthetic complexes, the conservation of mean opinion, and the expected
+distinction between zero and nonzero harmonic initialization for the baseline
+system. The controlled Figure 2 face comparison is validated separately by
+``validate_controlled_figure2.py``. These tests are reproducibility safeguards,
+not substitutes for the manuscript proofs.
 """
 
 from __future__ import annotations
@@ -29,7 +30,6 @@ def main() -> None:
     complexes, experiments = MODULE.make_experiments(quick=True)
     expected_betti_numbers = {
         "unfilled_cycle": 1,
-        "filled_disk": 0,
         "rank_0_path": 0,
         "rank_1_bouquet": 1,
         "rank_2_bouquet": 2,

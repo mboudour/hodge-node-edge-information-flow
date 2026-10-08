@@ -1,0 +1,17 @@
+{
+  "all_required_checks_passed": true,
+  "same_B1_error": 0.0,
+  "same_x0_error": 0.0,
+  "same_u0_error": 0.0,
+  "unfilled_B1_B2_norm": 0.0,
+  "filled_B1_B2_norm": 0.0,
+  "unfilled_boundary_harmonic_projection_error": 7.850462293418876e-17,
+  "filled_boundary_harmonic_projection_norm": 6.655553224256149e-17,
+  "filled_boundary_coexact_projection_error": 0.0,
+  "filled_boundary_L1_eigenvalue": 12.0,
+  "filled_boundary_L1_eigen_residual": 0.0,
+  "exact_boundary_orthogonality_error": 1.2126667867424214e-17,
+  "unfilled_boundary_conservation_error": 8.881784197001252e-16,
+  "filled_boundary_predicted_decay_error": 8.220022995608645e-10,
+  "interpretation": "The two simulations use identical B1, x0, and u0.  The added polygonal face changes the common boundary circulation from harmonic to coexact."
+}

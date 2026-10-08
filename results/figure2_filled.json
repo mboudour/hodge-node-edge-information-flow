@@ -1,0 +1,20 @@
+{
+  "case": "filled",
+  "filled": true,
+  "n_nodes": 12,
+  "n_edges": 12,
+  "n_faces": 1,
+  "settings": {
+    "n_cycle_nodes": 12,
+    "beta": 0.65,
+    "circulation_amplitude": 1.5,
+    "final_time": 100.0,
+    "n_time_points": 2001,
+    "rtol": 1e-09,
+    "atol": 1e-11,
+    "max_step": 0.1
+  },
+  "equations": "x_dot = -B1 u; u_dot = B1.T x - beta (B1.T B1 + B2 B2.T) u",
+  "orientation": "Edges are oriented 0->1->...->11->0; the polygonal face follows that orientation.",
+  "solver": "scipy.integrate.solve_ivp(method='DOP853')"
+}
